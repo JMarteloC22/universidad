@@ -1,0 +1,24 @@
+# docker-compose.yml
+
+# Especifica la versión de la sintaxis de Docker Compose. '3.8' es una versión moderna y estable.
+version: '3.8'
+
+# Define los servicios (contenedores) que compondrán la aplicación.
+services:
+  # Definición del primer servicio: 'servicio-usuarios'. Este nombre es importante
+  # ya que otros contenedores en la misma red podrían usarlo para comunicarse.
+  servicio-usuarios:
+    # 'build' le indica a Compose que construya una imagen desde el Dockerfile
+    # ubicado en la carpeta ./servicio-usuarios.
+    build: ./servicio-usuarios
+    # 'ports' mapea un puerto de la máquina anfitriona al puerto del contenedor.
+    # Formato "HOST:CONTENEDOR". Las peticiones a localhost:3001 serán
+    # redirigidas al puerto 3001 dentro del contenedor servicio-usuarios.
+    ports:
+      - "3001:3001"
+
+  # Definición del segundo servicio.
+  servicio-productos:
+    build: ./servicio-productos
+    ports:
+      - "3002:3002"
